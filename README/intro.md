@@ -11,5 +11,5 @@ naturally at the call site and don't have to compete for a single flat namespace
 schema.Equal(a, b)     // not compare.SchemaEqual(a, b)
 ```
 
-Today that means the `schema` package. Comparisons for operations, paths, and other
-objects can be added the same way as they are actually needed.
+Today that means the `schema` package. Comparisons for other objects are on the
+[roadmap](docs/roadmap.md).
