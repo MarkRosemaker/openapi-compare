@@ -9,16 +9,6 @@
 
 <h3 align="center">Decide when two pieces of an API spec are the same.</h3>
 
-<div align="center" id=badges>
-
-![Code Coverage](https://img.shields.io/badge/coverage-73.9%25-yellowgreen)
-
-</div>
-
-
-
-
-
 `openapi-compare` answers a question that sounds trivial and isn't: are these two
 objects in an [OpenAPI 3.x](https://spec.openapis.org/oas/v3.1.0) specification the
 same? Two schemas can describe exactly the same JSON and still differ in their
@@ -43,8 +33,8 @@ naturally at the call site and don't have to compete for a single flat namespace
 schema.Equal(a, b)     // not compare.SchemaEqual(a, b)
 ```
 
-Today that means the `schema` package. Comparisons for operations, paths, and other
-objects can be added the same way as they are actually needed.
+Today that means the `schema` package. Comparisons for other objects are on the
+[roadmap](docs/roadmap.md).
 
 ## Features
 
@@ -52,8 +42,8 @@ objects can be added the same way as they are actually needed.
 
 | Function | Semantics |
 |---|---|
-| `schema.Equal(a, b)` | Full fidelity. Every field must match, including `title`, `description`, and `default`. |
-| `schema.SameShape(a, b)` | Validation equivalence. Reports whether the same JSON documents would pass or fail against both schemas. |
+| `schema.Equal(a, b)` | Full fidelity. Every field but the examples must match, including `title`, `description`, and `default`. |
+| `schema.SameShape(a, b)` | Validation equivalence. Reports whether the same JSON documents would pass or fail against both schemas, and are used and written the same way. |
 
 `SameShape` ignores documentation-only fields — `title`, `description`, `default`,
 `deprecated`, `example` and `examples` — because none of them constrain an instance.
@@ -61,6 +51,8 @@ It does **not** ignore specification extensions or the `discriminator`: an `x-`
 extension can carry meaning that a generic comparison has no way to reason about,
 and a discriminator decides how code tells the alternatives apart, so schemas that
 differ in either are never reported as the same shape. A discriminator's `mapping` counts too, with a schema's name and a reference to it treated alike.
+Nor does it ignore `readOnly`, `writeOnly` and `xml`: a password that is only ever
+sent is no stand-in for one that comes back.
 
 Both functions recurse consistently. `Equal` recurses through `Equal`, `SameShape`
 through `SameShape`, so a difference buried three levels deep inside a property is
@@ -78,10 +70,15 @@ as the same, since each accepts any extra property. `Equal` tells them apart.
 An absent `enum` and an empty one are never the same: the first allows any value,
 the second none.
 
-`example` and `examples` are ignored by both. Per the OpenAPI and JSON Schema specifications it is
-documentation only and never affects what an instance validates against.
+`example` and `examples` are ignored by both. Per the OpenAPI and JSON Schema specifications they are
+documentation only and never affect what an instance validates against. The order of `properties` is
+ignored by both too, while the order of `required` and `enum` counts.
 
 ## Usage
+
+```sh
+go get github.com/MarkRosemaker/openapi-compare
+```
 
 ```go
 import (
@@ -120,6 +117,7 @@ schemas into a single wider one is what `openapi-merge` is for.
 ## Additional Information
 
 - [**Go Reference**](https://pkg.go.dev/github.com/MarkRosemaker/openapi-compare): API documentation.
+- [**Roadmap**](docs/roadmap.md): what is planned and not yet done.
 
 ## Contributing
 

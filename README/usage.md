@@ -1,3 +1,7 @@
+```sh
+go get github.com/MarkRosemaker/openapi-compare
+```
+
 ```go
 import (
     "github.com/MarkRosemaker/openapi"

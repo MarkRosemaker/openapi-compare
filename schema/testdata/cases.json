@@ -782,6 +782,25 @@
         "x-equal": false,
         "x-same-shape": false
       },
+      "different-xml": {
+        "properties": {
+          "a": {
+            "type": "string",
+            "xml": {
+              "name": "id",
+              "attribute": true
+            }
+          },
+          "b": {
+            "type": "string",
+            "xml": {
+              "name": "id"
+            }
+          }
+        },
+        "x-equal": false,
+        "x-same-shape": false
+      },
       "different-deprecated-only": {
         "properties": {
           "a": {
