@@ -5,7 +5,7 @@
 
 # openapi-compare
 
-[![Go Reference](https://pkg.go.dev/badge/github.com/MarkRosemaker/openapi-compare.svg)](https://pkg.go.dev/github.com/MarkRosemaker/openapi-compare) ![Code Coverage](https://img.shields.io/badge/coverage-93%25-brightgreen) [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
+[![Go Reference](https://pkg.go.dev/badge/github.com/MarkRosemaker/openapi-compare.svg)](https://pkg.go.dev/github.com/MarkRosemaker/openapi-compare) ![Code Coverage](https://img.shields.io/badge/coverage-98%25-brightgreen) [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 
 <h3 align="center">Decide when two pieces of an API spec are the same.</h3>
 
